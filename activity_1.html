@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Demo Tool</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: sans-serif;
+            padding: 0;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            gap: 20px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .left-panel {
+            width: 75%;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .right-panel {
+            width: 25%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: sticky;
+            top: 20px;
+            height: calc(100vh - 40px);
+        }
+
+        iframe {
+            width: 100%;
+            height: 50%;
+            border: 1px solid #ccc;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #336699;
+            padding: 8px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        td:hover {
+            background-color: #e6e6e6;
+        }
+
+        /* New CSS for selected row highlighting */
+        .selected-row {
+            background-color: #d1e7ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="left-panel">
+            <h1><center>Demo Tool</center></h1>
+            <table id="tags-table" border="2" bordercolor="#336699" cellpadding="4" cellspacing="1" width="100%">
+                <thead>
+                    <tr>
+                        <th>Tags</th>
+                        <th>Name</th>
+                        <th>Browser View</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr onclick="showExample('comment', this)">
+                        <td>&lt;!--</td>
+                        <td>comment</td>
+                        <td>Nothing will show (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('anchor', this)">
+                        <td>&lt;a&gt;</td>
+                        <td>anchor</td>
+                        <td>Visit Our Site (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('bold', this)">
+                        <td>&lt;b&gt;</td>
+                        <td>bold</td>
+                        <td><b>Example</b></td>
+                    </tr>
+                    <tr onclick="showExample('big', this)">
+                        <td>&lt;big&gt;</td>
+                        <td>big (text)</td>
+                        <td><big>Example</big> (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('body', this)">
+                        <td>&lt;body&gt;</td>
+                        <td>body of HTML document</td>
+                        <td>Contents of your web page (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('br', this)">
+                        <td>&lt;br&gt;</td>
+                        <td>line break</td>
+                        <td>The contents of your web page <br> The contents of your web page</td>
+                    </tr>
+                    <tr onclick="showExample('center', this)">
+                        <td>&lt;center&gt;</td>
+                        <td>center</td>
+                        <td><center>This will center your contents</center></td>
+                    </tr>
+                    <tr onclick="showExample('dd', this)">
+                        <td>&lt;dd&gt;</td>
+                        <td>definition description</td>
+                        <td>
+                            <dl>
+                                <dt>Definition Term</dt>
+                                <dd>Definition of the term</dd>
+                                <dt>Definition Term</dt>
+                                <dd>Definition of the term</dd>
+                            </dl>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('dl', this)">
+                        <td>&lt;dl&gt;</td>
+                        <td>definition list</td>
+                        <td>
+                            <dl>
+                                <dt>Definition Term</dt>
+                                <dd>Definition of the term</dd>
+                                <dt>Definition Term</dt>
+                                <dd>Definition of the term</dd>
+                            </dl>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('dt', this)">
+                        <td>&lt;dt&gt;</td>
+                        <td>definition term</td>
+                        <td>
+                            <dl>
+                                <dt>Definition Term</dt>
+                                <dd>Definition of the term</dd>
+                                <dt>Definition Term</dt>
+                                <dd>Definition of the term</dd>
+                            </dl>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('em', this)">
+                        <td>&lt;em&gt;</td>
+                        <td>emphasis</td>
+                        <td>This is an <em>Example</em> of using the emphasis tag</td>
+                    </tr>
+                    <tr onclick="showExample('embed1', this)">
+                        <td>&lt;embed&gt;</td>
+                        <td>embed object</td>
+                        <td>(Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('embed2', this)">
+                        <td>&lt;embed&gt;</td>
+                        <td>embed object</td>
+                        <td>Music will begin playing when your page is loaded and will only play one time. A control panel will be displayed to enable your visitors to stop the music.</td>
+                    </tr>
+                    <tr onclick="showExample('font1', this)">
+                        <td>&lt;font&gt;</td>
+                        <td>font</td>
+                        <td><font face="Times New Roman">Example</font> (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('font2', this)">
+                        <td>&lt;font&gt;</td>
+                        <td>font</td>
+                        <td><font face="Times New Roman" size="4">Example</font> (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('font3', this)">
+                        <td>&lt;font&gt;</td>
+                        <td>font</td>
+                        <td><font face="Times New Roman" size="+3" color="#ff0000">Example</font> (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('form', this)">
+                        <td>&lt;form&gt;</td>
+                        <td>form</td>
+                        <td>
+                            <form action="mailto:you@yourdomain.com">
+                                Name: <input name="Name" value="" size="10"><br>
+                                Email: <input name="Email" value="" size="10"><br>
+                                <center><input type="submit"></center>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('h1', this)">
+                        <td>&lt;h1&gt;</td>
+                        <td>heading 1</td>
+                        <td><h1>Heading 1 Example</h1></td>
+                    </tr>
+                    <tr onclick="showExample('h2', this)">
+                        <td>&lt;h2&gt;</td>
+                        <td>heading 2</td>
+                        <td><h2>Heading 2 Example</h2></td>
+                    </tr>
+                    <tr onclick="showExample('h3', this)">
+                        <td>&lt;h3&gt;</td>
+                        <td>heading 3</td>
+                        <td><h3>Heading 3 Example</h3></td>
+                    </tr>
+                    <tr onclick="showExample('h4', this)">
+                        <td>&lt;h4&gt;</td>
+                        <td>heading 4</td>
+                        <td><h4>Heading 4 Example</h4></td>
+                    </tr>
+                    <tr onclick="showExample('h5', this)">
+                        <td>&lt;h5&gt;</td>
+                        <td>heading 5</td>
+                        <td><h5>Heading 5 Example</h5></td>
+                    </tr>
+                    <tr onclick="showExample('h6', this)">
+                        <td>&lt;h6&gt;</td>
+                        <td>heading 6</td>
+                        <td><h6>Heading 6 Example</h6></td>
+                    </tr>
+                    <tr onclick="showExample('head', this)">
+                        <td>&lt;head&gt;</td>
+                        <td>heading of HTML document</td>
+                        <td>Nothing will show</td>
+                    </tr>
+                    <tr onclick="showExample('hr1', this)">
+                        <td>&lt;hr&gt;</td>
+                        <td>horizontal rule</td>
+                        <td>Contents of your web page<hr />Contents of your web page (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('hr2', this)">
+                        <td>&lt;hr&gt;</td>
+                        <td>horizontal rule</td>
+                        <td>Contents of your web page<hr width="50%" size="3" />Contents of your web page</td>
+                    </tr>
+                    <tr onclick="showExample('hr3', this)">
+                        <td>&lt;hr&gt;</td>
+                        <td>horizontal rule</td>
+                        <td>Contents of your web page<hr width="50%" size="3" noshade />Contents of your web page</td>
+                    </tr>
+                    <tr onclick="showExample('hr4', this)">
+                        <td>&lt;hr&gt; (Internet Explorer)</td>
+                        <td>horizontal rule</td>
+                        <td>Contents of your web page<hr width="75%" color="#ff0000" size="4" />Contents of your web page</td>
+                    </tr>
+                    <tr onclick="showExample('hr5', this)">
+                        <td>&lt;hr&gt; (Internet Explorer)</td>
+                        <td>horizontal rule</td>
+                        <td>Contents of your web page<hr width="25%" color="#6699ff" size="6" />Contents of your web page</td>
+                    </tr>
+                    <tr onclick="showExample('html', this)">
+                        <td>&lt;html&gt;</td>
+                        <td>hypertext markup language</td>
+                        <td>Contents of your web page</td>
+                    </tr>
+                    <tr onclick="showExample('i', this)">
+                        <td>&lt;i&gt;</td>
+                        <td>italic</td>
+                        <td><i>Example</i></td>
+                    </tr>
+                    <tr onclick="showExample('img', this)">
+                        <td>&lt;img&gt;</td>
+                        <td>image</td>
+                        <td>(Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('input1', this)">
+                        <td>&lt;input&gt;</td>
+                        <td>input field</td>
+                        <td>
+                            <form>
+                                <input type="text" size="10" maxlength="30"><br>
+                                <input type="Submit" value="Submit">
+                            </form>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('input2', this)">
+                        <td>&lt;input&gt; (Internet Explorer)</td>
+                        <td>input field</td>
+                        <td>
+                            <form>
+                                <input type="text" style="color: #ffffff; font-family: Verdana; font-weight: bold; font-size: 12px; background-color: #72a4d2;" size="10" maxlength="30"><br>
+                                <input type="Submit" value="Submit">
+                            </form>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('input3', this)">
+                        <td>&lt;input&gt;</td>
+                        <td>input field</td>
+                        <td>
+                            <form>
+                                <table border="0" cellspacing="0" cellpadding="2">
+                                    <tr>
+                                        <td bgcolor="#8463ff">
+                                            <input type="text" size="10" maxlength="30">
+                                        </td>
+                                        <td bgcolor="#8463ff" valign="Middle">
+                                            <input type="image" name="submit" src="yourimage.gif">
+                                        </td>
+                                    </tr>
+                                </table>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('input4', this)">
+                        <td>&lt;input&gt;</td>
+                        <td>input field</td>
+                        <td>
+                            <form>
+                                Enter Your Comments:<br>
+                                <textarea wrap="virtual" name="Comments" rows="3" cols="20" maxlength="100"></textarea><br>
+                                <input type="Submit" value="Submit">
+                                <input type="Reset" value="Clear">
+                            </form>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('input5', this)">
+                        <td>&lt;input&gt;</td>
+                        <td>input field</td>
+                        <td>
+                            <form>
+                                Select an option:
+                                <select>
+                                    <option>option 1</option>
+                                    <option selected>option 2</option>
+                                    <option>option 3</option>
+                                    <option>option 4</option>
+                                    <option>option 5</option>
+                                    <option>option 6</option>
+                                </select><br>
+                                <input type="Submit" value="Submit">
+                            </form>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('input6', this)">
+                        <td>&lt;input&gt;</td>
+                        <td>input field</td>
+                        <td>
+                            <form>
+                                Select an option: <br>
+                                <input type="radio" name="option"> Option 1<br>
+                                <input type="radio" name="option" checked> Option 2<br>
+                                <input type="radio" name="option"> Option 3<br><br>
+                                Select an option: <br>
+                                <input type="checkbox" name="selection"> Selection 1<br>
+                                <input type="checkbox" name="selection" checked> Selection 2<br>
+                                <input type="checkbox" name="selection"> Selection 3<br>
+                                <input type="Submit" value="Submit">
+                            </form>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('li1', this)">
+                        <td>&lt;li&gt;</td>
+                        <td>list item</td>
+                        <td>
+                            <menu>
+                                <li type="disc">List item 1</li>
+                                <li type="circle">List item 2</li>
+                                <li type="square">List item 3</li>
+                            </menu>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('li2', this)">
+                        <td>&lt;li&gt;</td>
+                        <td>list item</td>
+                        <td>
+                            <ol type="i">
+                                <li>List item 1</li>
+                                <li>List item 2</li>
+                                <li>List item 3</li>
+                                <li>List item 4</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('link', this)">
+                        <td>&lt;link&gt;</td>
+                        <td>link</td>
+                        <td>Nothing will show (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('marquee', this)">
+                        <td>&lt;marquee&gt; (Internet Explorer)</td>
+                        <td>scrolling text</td>
+                        <td>Example Marquee</td>
+                    </tr>
+                    <tr onclick="showExample('menu', this)">
+                        <td>&lt;menu&gt;</td>
+                        <td>menu</td>
+                        <td>
+                            <menu>
+                                <li type="disc">List item 1</li>
+                                <li type="circle">List item 2</li>
+                                <li type="square">List item 3</li>
+                            </menu>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('meta1', this)">
+                        <td>&lt;meta&gt;</td>
+                        <td>meta</td>
+                        <td>Nothing will show (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('meta2', this)">
+                        <td>&lt;meta&gt;</td>
+                        <td>meta</td>
+                        <td>Nothing will show (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('meta3', this)">
+                        <td>&lt;meta&gt;</td>
+                        <td>meta</td>
+                        <td>Nothing will show (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('meta4', this)">
+                        <td>&lt;meta&gt;</td>
+                        <td>meta</td>
+                        <td>Nothing will show (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('meta5', this)">
+                        <td>&lt;meta&gt;</td>
+                        <td>meta</td>
+                        <td>Nothing will show (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('meta6', this)">
+                        <td>&lt;meta&gt;</td>
+                        <td>meta</td>
+                        <td>Nothing will show (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('ol1', this)">
+                        <td>&lt;ol&gt;</td>
+                        <td>ordered list</td>
+                        <td>
+                            <ol>
+                                <li>List item 1</li>
+                                <li>List item 2</li>
+                                <li>List item 3</li>
+                                <li>List item 4</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('ol2', this)">
+                        <td>&lt;ol&gt;</td>
+                        <td>ordered list (Special Start)</td>
+                        <td>
+                            <ol start="5">
+                                <li>List item 1</li>
+                                <li>List item 2</li>
+                                <li>List item 3</li>
+                                <li>List item 4</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('ol3', this)">
+                        <td>&lt;ol&gt;</td>
+                        <td>ordered list (Lowercase Letters)</td>
+                        <td>
+                            <ol type="a">
+                                <li>List item 1</li>
+                                <li>List item 2</li>
+                                <li>List item 3</li>
+                                <li>List item 4</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('ol4', this)">
+                        <td>&lt;ol&gt;</td>
+                        <td>ordered list (Capital Letters)</td>
+                        <td>
+                            <ol type="A">
+                                <li>List item 1</li>
+                                <li>List item 2</li>
+                                <li>List item 3</li>
+                                <li>List item 4</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('ol5', this)">
+                        <td>&lt;ol&gt;</td>
+                        <td>ordered list (Capital Letters Special Start)</td>
+                        <td>
+                            <ol type="A" start="3">
+                                <li>List item 1</li>
+                                <li>List item 2</li>
+                                <li>List item 3</li>
+                                <li>List item 4</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('ol6', this)">
+                        <td>&lt;ol&gt;</td>
+                        <td>ordered list (Lowercase Roman Numerals)</td>
+                        <td>
+                            <ol type="i">
+                                <li>List item 1</li>
+                                <li>List item 2</li>
+                                <li>List item 3</li>
+                                <li>List item 4</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('ol7', this)">
+                        <td>&lt;ol&gt;</td>
+                        <td>ordered list (Capital Roman Numerals)</td>
+                        <td>
+                            <ol type="I">
+                                <li>List item 1</li>
+                                <li>List item 2</li>
+                                <li>List item 3</li>
+                                <li>List item 4</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('ol8', this)">
+                        <td>&lt;ol&gt;</td>
+                        <td>ordered list (Capital Roman Numerals Special Start)</td>
+                        <td>
+                            <ol type="I" start="7">
+                                <li>List item 1</li>
+                                <li>List item 2</li>
+                                <li>List item 3</li>
+                                <li>List item 4</li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('option', this)">
+                        <td>&lt;option&gt;</td>
+                        <td>listbox option</td>
+                        <td>
+                            <form>
+                                Select an option:
+                                <select>
+                                    <option>option 1</option>
+                                    <option selected>option 2</option>
+                                    <option>option 3</option>
+                                    <option>option 4</option>
+                                    <option>option 5</option>
+                                    <option>option 6</option>
+                                </select>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('p1', this)">
+                        <td>&lt;p&gt;</td>
+                        <td>paragraph</td>
+                        <td>This is an example displaying the use of the paragraph tag. <p> This will create a line break and a space between lines.</p></td>
+                    </tr>
+                    <tr onclick="showExample('p2', this)">
+                        <td>&lt;p&gt;</td>
+                        <td>paragraph (align="left")</td>
+                        <td>
+                            <p align="left">
+                                This is an example<br>
+                                displaying the use<br>
+                                of the paragraph tag.<br>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('p3', this)">
+                        <td>&lt;p&gt;</td>
+                        <td>paragraph (align="right")</td>
+                        <td>
+                            <p align="right">
+                                This is an example<br>
+                                displaying the use<br>
+                                of the paragraph tag.<br>
+                            </p>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('p4', this)">
+                        <td>&lt;p&gt;</td>
+                        <td>paragraph (align="center")</td>
+                        <td>
+                            <p align="center">
+                                This is an example<br>
+                                displaying the use<br>
+                                of the paragraph tag.
+                            </p>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('small', this)">
+                        <td>&lt;small&gt;</td>
+                        <td>small (text)</td>
+                        <td><small>Example</small> (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('strike', this)">
+                        <td>&lt;strike&gt;</td>
+                        <td>deleted text</td>
+                        <td><strike>Example</strike></td>
+                    </tr>
+                    <tr onclick="showExample('strong', this)">
+                        <td>&lt;strong&gt;</td>
+                        <td>strong emphasis</td>
+                        <td><strong>Example</strong></td>
+                    </tr>
+                    <tr onclick="showExample('table1', this)">
+                        <td>&lt;table&gt;</td>
+                        <td>table</td>
+                        <td>
+                            <table border="4" cellpadding="2" cellspacing="2" width="100%">
+                                <tr>
+                                    <td>Column 1</td>
+                                    <td>Column 2</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('table2', this)">
+                        <td>&lt;table&gt; (Internet Explorer)</td>
+                        <td>table</td>
+                        <td>
+                            <table border="2" bordercolor="#336699" cellpadding="2" cellspacing="2" width="100%">
+                                <tr>
+                                    <td>Column 1</td>
+                                    <td>Column 2</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('table3', this)">
+                        <td>&lt;table&gt;</td>
+                        <td>table</td>
+                        <td>
+                            <table cellpadding="2" cellspacing="2" width="100%">
+                                <tr>
+                                    <td bgcolor="#cccccc">Column 1</td>
+                                    <td bgcolor="#cccccc">Column 2</td>
+                                </tr>
+                                <tr>
+                                    <td>Row 2</td>
+                                    <td>Row 2</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('td', this)">
+                        <td>&lt;td&gt;</td>
+                        <td>table data</td>
+                        <td>
+                            <table border="2" cellpadding="2" cellspacing="2" width="100%">
+                                <tr>
+                                    <td>Column 1</td>
+                                    <td>Column 2</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('th', this)">
+                        <td>&lt;th&gt;</td>
+                        <td>table header</td>
+                        <td>
+                            <div align="center">
+                                <table>
+                                    <tr>
+                                        <th>Column 1</th>
+                                        <th>Column 2</th>
+                                        <th>Column 3</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Row 2</td>
+                                        <td>Row 2</td>
+                                        <td>Row 2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Row 3</td>
+                                        <td>Row 3</td>
+                                        <td>Row 3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Row 4</td>
+                                        <td>Row 4</td>
+                                        <td>Row 4</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('title', this)">
+                        <td>&lt;title&gt;</td>
+                        <td>document title</td>
+                        <td>Title of your web page will be viewable in the title bar. (Tip)</td>
+                    </tr>
+                    <tr onclick="showExample('tr', this)">
+                        <td>&lt;tr&gt;</td>
+                        <td>table row</td>
+                        <td>
+                            <table border="2" cellpadding="2" cellspacing="2" width="100%">
+                                <tr>
+                                    <td>Column 1</td>
+                                    <td>Column 2</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('tt', this)">
+                        <td>&lt;tt&gt;</td>
+                        <td>teletype</td>
+                        <td><tt>Example</tt></td>
+                    </tr>
+                    <tr onclick="showExample('u', this)">
+                        <td>&lt;u&gt;</td>
+                        <td>underline</td>
+                        <td><u>Example</u></td>
+                    </tr>
+                    <tr onclick="showExample('ul1', this)">
+                        <td>&lt;ul&gt;</td>
+                        <td>unordered list</td>
+                        <td>
+                            Example 1:<br>
+                            <ul>
+                                <li>List item 1</li>
+                                <li>List item 2</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr onclick="showExample('ul2', this)">
+                        <td>&lt;ul&gt;</td>
+                        <td>unordered list</td>
+                        <td>
+                            Example 2:<br>
+                            <ul type="disc">
+                                <li>List item 1</li>
+                                <li>List item 2</li>
+                                <ul type="circle">
+                                    <li>List item 3</li>
+                                    <li>List item 4</li>
+                                </ul>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="right-panel">
+            <h2>Example</h2>
+            <iframe id="browser-view" title="Browser View"></iframe>
+            <h2>Code</h2>
+            <iframe id="code-view" title="Code Example"></iframe>
+        </div>
+    </div>
+
+    <div id="examples" style="display:none;">
+        <div id="comment-code"><pre>&lt;!--This can be viewed in the HTML part of a document--&gt;</pre></div>
+        <div id="comment-view">Nothing will show (Tip)</div>
+
+        <div id="anchor-code"><pre>&lt;a href="http://www.domain.com/">Visit Our Site&lt;/a&gt;</pre></div>
+        <div id="anchor-view"><a href="http://www.domain.com/">Visit Our Site</a> (Tip)</div>
+
+        <div id="bold-code"><pre>&lt;b&gt;Example&lt;/b&gt;</pre></div>
+        <div id="bold-view"><b>Example</b></div>
+
+        <div id="big-code"><pre>&lt;big&gt;Example&lt;/big&gt;</pre></div>
+        <div id="big-view"><big>Example</big> (Tip)</div>
+
+        <div id="body-code"><pre>&lt;body&gt;The content of your HTML page&lt;/body&gt;</pre></div>
+        <div id="body-view">The content of your web page (Tip)</div>
+
+        <div id="br-code"><pre>The contents of your page&lt;br&gt;The contents of your page</pre></div>
+        <div id="br-view">The contents of your web page<br>The contents of your web page</div>
+        
+        <div id="center-code"><pre>&lt;center&gt;This will center your contents&lt;/center&gt;</pre></div>
+        <div id="center-view"><center>This will center your contents</center></div>
+
+        <div id="dd-code"><pre>&lt;dl&gt;<br>&lt;dt&gt;Definition Term&lt;/dt&gt;<br>&lt;dd&gt;Definition of the term&lt;/dd&gt;<br>&lt;dt&gt;Definition Term&lt;/dt&gt;<br>&lt;dd&gt;Definition of the term&lt;/dd&gt;<br>&lt;/dl&gt;</pre></div>
+        <div id="dd-view"><dl><dt>Definition Term</dt><dd>Definition of the term</dd><dt>Definition Term</dt><dd>Definition of the term</dd></dl></div>
+
+        <div id="dl-code"><pre>&lt;dl&gt;<br>&lt;dt&gt;Definition Term&lt;/dt&gt;<br>&lt;dd&gt;Definition of the term&lt;/dd&gt;<br>&lt;dt&gt;Definition Term&lt;/dt&gt;<br>&lt;dd&gt;Definition of the term&lt;/dd&gt;<br>&lt;/dl&gt;</pre></div>
+        <div id="dl-view"><dl><dt>Definition Term</dt><dd>Definition of the term</dd><dt>Definition Term</dt><dd>Definition of the term</dd></dl></div>
+
+        <div id="dt-code"><pre>&lt;dl&gt;<br>&lt;dt&gt;Definition Term&lt;/dt&gt;<br>&lt;dd&gt;Definition of the term&lt;/dd&gt;<br>&lt;dt&gt;Definition Term&lt;/dt&gt;<br>&lt;dd&gt;Definition of the term&lt;/dd&gt;<br>&lt;/dl&gt;</pre></div>
+        <div id="dt-view"><dl><dt>Definition Term</dt><dd>Definition of the term</dd><dt>Definition Term</dt><dd>Definition of the term</dd></dl></div>
+        
+        <div id="em-code"><pre>This is an &lt;em&gt;Example&lt;/em&gt; of using the emphasis tag</pre></div>
+        <div id="em-view">This is an <em>Example</em> of using the emphasis tag</div>
+
+        <div id="embed1-code"><pre>&lt;embed src="yourfile.mid" width="100%" height="60" align="center"&gt;</pre></div>
+        <div id="embed1-view">(Tip)</div>
+
+        <div id="embed2-code"><pre>&lt;embed src="yourfile.mid" autostart="true" hidden="false" loop="false"&gt;<br>&lt;noembed&gt;&lt;bgsound src="yourfile.mid" loop="1"&gt;&lt;/noembed&gt;</pre></div>
+        <div id="embed2-view">Music will begin playing when your page is loaded and will only play one time. A control panel will be displayed to enable your visitors to stop the music.</div>
+
+        <div id="font1-code"><pre>&lt;font face="Times New Roman"&gt;Example&lt;/font&gt;</pre></div>
+        <div id="font1-view"><font face="Times New Roman">Example</font> (Tip)</div>
+
+        <div id="font2-code"><pre>&lt;font face="Times New Roman" size="4"&gt;Example&lt;/font&gt;</pre></div>
+        <div id="font2-view"><font face="Times New Roman" size="4">Example</font> (Tip)</div>
+
+        <div id="font3-code"><pre>&lt;font face="Times New Roman" size="+3" color="#ff0000"&gt;Example&lt;/font&gt;</pre></div>
+        <div id="font3-view"><font face="Times New Roman" size="+3" color="#ff0000">Example</font> (Tip)</div>
+        
+        <div id="form-code"><pre>&lt;form action="mailto:you@yourdomain.com"&gt;<br>Name: &lt;input name="Name" value="" size="10"&gt;&lt;br&gt;<br>Email: &lt;input name="Email" value="" size="10"&gt;&lt;br&gt;<br>&lt;center&gt;&lt;input type="submit"&gt;&lt;/center&gt;<br>&lt;/form&gt;</pre></div>
+        <div id="form-view"><form action="mailto:you@yourdomain.com">Name: <input name="Name" value="" size="10"><br>Email: <input name="Email" value="" size="10"><br><center><input type="submit"></center></form></div>
+
+        <div id="h1-code"><pre>&lt;h1&gt;Heading 1 Example&lt;/h1&gt;</pre></div>
+        <div id="h1-view"><h1>Heading 1 Example</h1></div>
+        
+        <div id="h2-code"><pre>&lt;h2&gt;Heading 2 Example&lt;/h2&gt;</pre></div>
+        <div id="h2-view"><h2>Heading 2 Example</h2></div>
+
+        <div id="h3-code"><pre>&lt;h3&gt;Heading 3 Example&lt;/h3&gt;</pre></div>
+        <div id="h3-view"><h3>Heading 3 Example</h3></div>
+
+        <div id="h4-code"><pre>&lt;h4&gt;Heading 4 Example&lt;/h4&gt;</pre></div>
+        <div id="h4-view"><h4>Heading 4 Example</h4></div>
+
+        <div id="h5-code"><pre>&lt;h5&gt;Heading 5 Example&lt;/h5&gt;</pre></div>
+        <div id="h5-view"><h5>Heading 5 Example</h5></div>
+        
+        <div id="h6-code"><pre>&lt;h6&gt;Heading 6 Example&lt;/h6&gt;</pre></div>
+        <div id="h6-view"><h6>Heading 6 Example</h6></div>
+
+        <div id="head-code"><pre>&lt;head&gt;Contains elements describing the document&lt;/head&gt;</pre></div>
+        <div id="head-view">Nothing will show</div>
+
+        <div id="hr1-code"><pre>&lt;hr /&gt;</pre></div>
+        <div id="hr1-view">Contents of your web page<hr />Contents of your web page (Tip)</div>
+
+        <div id="hr2-code"><pre>&lt;hr width="50%" size="3"&gt;</pre></div>
+        <div id="hr2-view">Contents of your web page<hr width="50%" size="3" />Contents of your web page</div>
+        
+        <div id="hr3-code"><pre>&lt;hr width="50%" size="3" noshade /&gt;</pre></div>
+        <div id="hr3-view">Contents of your web page<hr width="50%" size="3" noshade />Contents of your web page</div>
+        
+        <div id="hr4-code"><pre>&lt;hr width="75%" color="#ff0000" size="4" /&gt;</pre></div>
+        <div id="hr4-view">Contents of your web page<hr width="75%" color="#ff0000" size="4" />Contents of your web page</div>
+        
+        <div id="hr5-code"><pre>&lt;hr width="25%" color="#6699ff" size="6" /&gt;</pre></div>
+        <div id="hr5-view">Contents of your web page<hr width="25%" color="#6699ff" size="6" />Contents of your web page</div>
+        
+        <div id="html-code"><pre>&lt;html&gt;<br>&lt;head&gt;<br>&lt;meta&gt;<br>&lt;title&gt;Title of your web page&lt;/title&gt;<br>&lt;/head&gt;<br>&lt;body&gt;HTML web page contents<br>&lt;/body&gt;<br>&lt;/html&gt;</pre></div>
+        <div id="html-view">Contents of your web page</div>
+        
+        <div id="i-code"><pre>&lt;i&gt;Example&lt;/i&gt;</pre></div>
+        <div id="i-view"><i>Example</i></div>
+
+        <div id="img-code"><pre>&lt;img src="Earth.gif" width="41" height="41" border="0" alt="text describing the image" /&gt;</pre></div>
+        <div id="img-view">(Tip)</div>
+        
+        <div id="input1-code"><pre>&lt;form method=post action="/cgi-bin/example.cgi"&gt;<br>&lt;input type="text" size="10" maxlength="30"&gt;<br>&lt;input type="Submit" value="Submit"&gt;<br>&lt;/form&gt;</pre></div>
+        <div id="input1-view"><form><input type="text" size="10" maxlength="30"><input type="Submit" value="Submit"></form></div>
+
+        <div id="input2-code"><pre>&lt;form method=post action="/cgi-bin/example.cgi"&gt;<br>&lt;input type="text" style="color: #ffffff; font-family: Verdana; font-weight: bold; font-size: 12px; background-color: #72a4d2;" size="10" maxlength="30"&gt;<br>&lt;input type="Submit" value="Submit"&gt;<br>&lt;/form&gt;</pre></div>
+        <div id="input2-view"><form><input type="text" style="color: #ffffff; font-family: Verdana; font-weight: bold; font-size: 12px; background-color: #72a4d2;" size="10" maxlength="30"><input type="Submit" value="Submit"></form></div>
+
+        <div id="input3-code"><pre>&lt;form method=post action="/cgi-bin/example.cgi"&gt;<br>&lt;table border="0" cellspacing="0" cellpadding="2"&gt;&lt;tr&gt;&lt;td bgcolor="#8463ff"&gt;&lt;input type="text" size="10" maxlength="30"&gt;&lt;/td&gt;&lt;td bgcolor="#8463ff" valign="Middle"&gt; &lt;input type="image" name="submit" src="yourimage.gif"&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</pre></div>
+        <div id="input3-view"><form><table border="0" cellspacing="0" cellpadding="2"><tr><td bgcolor="#8463ff"><input type="text" size="10" maxlength="30"></td><td bgcolor="#8463ff" valign="Middle"><input type="image" name="submit" src="yourimage.gif"></td></tr></table></form></div>
+
+        <div id="input4-code"><pre>&lt;form method=post action="/cgi-bin/example.cgi"&gt;<br>Enter Your Comments:&lt;br&gt;<br>&lt;textarea wrap="virtual" name="Comments" rows=3 cols=20 maxlength=100&gt;&lt;/textarea&gt;&lt;br&gt;<br>&lt;input type="Submit" value="Submit"&gt;<br>&lt;input type="Reset" value="Clear"&gt;</pre></div>
+        <div id="input4-view"><form>Enter Your Comments:<br><textarea wrap="virtual" name="Comments" rows=3 cols=20 maxlength=100></textarea><br><input type="Submit" value="Submit"><input type="Reset" value="Clear"></form></div>
+
+        <div id="input5-code"><pre>&lt;form method=post action="/cgi-bin/example.cgi"&gt;<br>&lt;center&gt;<br>Select an option:<br>&lt;select&gt;<br>&lt;option >option 1&lt;/option&gt;<br>&lt;option selected>option 2&lt;/option&gt;<br>&lt;option>option 3&lt;/option&gt;<br>&lt;option>option 4&lt;/option&gt;<br>&lt;option>option 5&lt;/option&gt;<br>&lt;option>option 6&lt;/option&gt;<br>&lt;/select&gt;&lt;br&gt;<br>&lt;input type="Submit" value="Submit"&gt;</center><br>&lt;/form&gt;</pre></div>
+        <div id="input5-view"><form><center>Select an option: <select><option>option 1</option><option selected>option 2</option><option>option 3</option><option>option 4</option><option>option 5</option><option>option 6</option></select><br><input type="Submit" value="Submit"></center></form></div>
+
+        <div id="input6-code"><pre>&lt;form method=post action="/cgi-bin/example.cgi"&gt;<br>Select an option: &lt;br&gt;<br>&lt;input type="radio" name="option"&gt; Option 1<br>&lt;input type="radio" name="option" checked&gt; Option 2<br>&lt;input type="radio" name="option"&gt; Option 3<br>&lt;br&gt;<br>&lt;br&gt;<br>Select an option: &lt;br&gt;<br>&lt;input type="checkbox" name="selection"&gt; Selection 1<br>&lt;input type="checkbox" name="selection" checked&gt; Selection 2<br>&lt;input type="checkbox" name="selection"&gt; Selection 3<br>&lt;input type="Submit" value="Submit"&gt;<br>&lt;/form&gt;</pre></div>
+        <div id="input6-view"><form>Select an option: <br><input type="radio" name="option"> Option 1<br><input type="radio" name="option" checked> Option 2<br><input type="radio" name="option"> Option 3<br><br>Select an option: <br><input type="checkbox" name="selection"> Selection 1<br><input type="checkbox" name="selection" checked> Selection 2<br><input type="checkbox" name="selection"> Selection 3<br><input type="Submit" value="Submit"></form></div>
+
+        <div id="li1-code"><pre>Example 1:<br>&lt;menu&gt;<br>&lt;li type="disc"&gt;List item 1&lt;/li&gt;<br>&lt;li type="circle"&gt;List item 2&lt;/li&gt;<br>&lt;li type="square"&gt;List item 3&lt;/li&gt;<br>&lt;/MENU&gt;</pre></div>
+        <div id="li1-view"><menu><li type="disc">List item 1</li><li type="circle">List item 2</li><li type="square">List item 3</li></menu></div>
+
+        <div id="li2-code"><pre>Example 2:<br>&lt;ol type="i"&gt;<br>&lt;li&gt;List item 1&lt;/li&gt;<br>&lt;li&gt;List item 2&lt;/li&gt;<br>&lt;li&gt;List item 3&lt;/li&gt;<br>&lt;li&gt;List item 4&lt;/li&gt;<br>&lt;/ol&gt;</pre></div>
+        <div id="li2-view"><ol type="i"><li>List item 1</li><li>List item 2</li><li>List item 3</li><li>List item 4</li></ol></div>
+        
+        <div id="link-code"><pre>&lt;head&gt;<br>&lt;link rel="stylesheet" type="text/css" href="style.css" /&gt;<br>&lt;/head&gt;</pre></div>
+        <div id="link-view">Nothing will show (Tip)</div>
+        
+        <div id="marquee-code"><pre>&lt;marquee bgcolor="#cccccc" loop="-1" scrollamount="2" width="100%"&gt;Example Marquee&lt;/marquee&gt;</pre></div>
+        <div id="marquee-view"><marquee bgcolor="#cccccc" loop="-1" scrollamount="2" width="100%">Example Marquee</marquee></div>
+
+        <div id="menu-code"><pre>&lt;menu&gt;<br>&lt;li type="disc"&gt;List item 1&lt;/li&gt;<br>&lt;li type="circle"&gt;List item 2&lt;/li&gt;<br>&lt;li type="square"&gt;List item 3&lt;/li&gt;<br>&lt;/menu&gt;</pre></div>
+        <div id="menu-view"><menu><li type="disc">List item 1</li><li type="circle">List item 2</li><li type="square">List item 3</li></menu></div>
+
+        <div id="meta1-code"><pre>&lt;meta name="Description" content="Description of your site"&gt;<br>&lt;meta name="keywords" content="keywords describing your site"&gt;</pre></div>
+        <div id="meta1-view">Nothing will show (Tip)</div>
+        
+        <div id="meta2-code"><pre>&lt;meta HTTP-EQUIV="Refresh" CONTENT="4; URL=http//www.yourdomain.com/"&gt;</pre></div>
+        <div id="meta2-view">Nothing will show (Tip)</div>
+
+        <div id="meta3-code"><pre>&lt;meta http-equiv="Pragma" content="no-cache"&gt;</pre></div>
+        <div id="meta3-view">Nothing will show (Tip)</div>
+
+        <div id="meta4-code"><pre>&lt;meta name="rating" content="General"&gt;</pre></div>
+        <div id="meta4-view">Nothing will show (Tip)</div>
+
+        <div id="meta5-code"><pre>&lt;meta name="robots" content="all"&gt;</pre></div>
+        <div id="meta5-view">Nothing will show (Tip)</div>
+
+        <div id="meta6-code"><pre>&lt;meta name="robots" content="noindex, follow"&gt;</pre></div>
+        <div id="meta6-view">Nothing will show (Tip)</div>
+        
+        <div id="ol1-code"><pre>&lt;ol&gt;<br>&lt;li&gt;List item 1&lt;/li&gt;<br>&lt;li&gt;List item 2&lt;/li&gt;<br>&lt;li&gt;List item 3&lt;/li&gt;<br>&lt;li&gt;List item 4&lt;/li&gt;<br>&lt;/ol&gt;</pre></div>
+        <div id="ol1-view"><ol><li>List item 1</li><li>List item 2</li><li>List item 3</li><li>List item 4</li></ol></div>
+
+        <div id="ol2-code"><pre>&lt;ol start="5"&gt;<br>&lt;li&gt;List item 1&lt;/li&gt;<br>&lt;li&gt;List item 2&lt;/li&gt;<br>&lt;li&gt;List item 3&lt;/li&gt;<br>&lt;li&gt;List item 4&lt;/li&gt;<br>&lt;/ol&gt;</pre></div>
+        <div id="ol2-view"><ol start="5"><li>List item 1</li><li>List item 2</li><li>List item 3</li><li>List item 4</li></ol></div>
+        
+        <div id="ol3-code"><pre>&lt;ol type="a"&gt;<br>&lt;li&gt;List item 1&lt;/li&gt;<br>&lt;li&gt;List item 2&lt;/li&gt;<br>&lt;li&gt;List item 3&lt;/li&gt;<br>&lt;li&gt;List item 4&lt;/li&gt;<br>&lt;/ol&gt;</pre></div>
+        <div id="ol3-view"><ol type="a"><li>List item 1</li><li>List item 2</li><li>List item 3</li><li>List item 4</li></ol></div>
+        
+        <div id="ol4-code"><pre>&lt;ol type="A"&gt;<br>&lt;li&gt;List item 1&lt;/li&gt;<br>&lt;li&gt;List item 2&lt;/li&gt;<br>&lt;li&gt;List item 3&lt;/li&gt;<br>&lt;li&gt;List item 4&lt;/li&gt;<br>&lt;/ol&gt;</pre></div>
+        <div id="ol4-view"><ol type="A"><li>List item 1</li><li>List item 2</li><li>List item 3</li><li>List item 4</li></ol></div>
+        
+        <div id="ol5-code"><pre>&lt;ol type="A" start="3"&gt;<br>&lt;li&gt;List item 1&lt;/li&gt;<br>&lt;li&gt;List item 2&lt;/li&gt;<br>&lt;li&gt;List item 3&lt;/li&gt;<br>&lt;li&gt;List item 4&lt;/li&gt;<br>&lt;/ol&gt;</pre></div>
+        <div id="ol5-view"><ol type="A" start="3"><li>List item 1</li><li>List item 2</li><li>List item 3</li><li>List item 4</li></ol></div>
+
+        <div id="ol6-code"><pre>&lt;ol type="i"&gt;<br>&lt;li&gt;List item 1&lt;/li&gt;<br>&lt;li&gt;List item 2&lt;/li&gt;<br>&lt;li&gt;List item 3&lt;/li&gt;<br>&lt;li&gt;List item 4&lt;/li&gt;<br>&lt;/ol&gt;</pre></div>
+        <div id="ol6-view"><ol type="i"><li>List item 1</li><li>List item 2</li><li>List item 3</li><li>List item 4</li></ol></div>
+        
+        <div id="ol7-code"><pre>&lt;ol type="I"&gt;<br>&lt;li&gt;List item 1&lt;/li&gt;<br>&lt;li&gt;List item 2&lt;/li&gt;<br>&lt;li&gt;List item 3&lt;/li&gt;<br>&lt;li&gt;List item 4&lt;/li&gt;<br>&lt;/ol&gt;</pre></div>
+        <div id="ol7-view"><ol type="I"><li>List item 1</li><li>List item 2</li><li>List item 3</li><li>List item 4</li></ol></div>
+        
+        <div id="ol8-code"><pre>&lt;ol type="I" start="7"&gt;<br>&lt;li&gt;List item 1&lt;/li&gt;<br>&lt;li&gt;List item 2&lt;/li&gt;<br>&lt;li&gt;List item 3&lt;/li&gt;<br>&lt;li&gt;List item 4&lt;/li&gt;<br>&lt;/ol&gt;</pre></div>
+        <div id="ol8-view"><ol type="I" start="7"><li>List item 1</li><li>List item 2</li><li>List item 3</li><li>List item 4</li></ol></div>
+
+        <div id="option-code"><pre>&lt;form method=post action="/cgi-bin/example.cgi"&gt;<br>&lt;center&gt;<br>Select an option:<br>&lt;select&gt;<br>&lt;option >option 1&lt;/option&gt;<br>&lt;option selected>option 2&lt;/option&gt;<br>&lt;option>option 3&lt;/option&gt;<br>&lt;option>option 4&lt;/option&gt;<br>&lt;option>option 5&lt;/option&gt;<br>&lt;option>option 6&lt;/option&gt;<br>&lt;/select&gt;&lt;br&gt;<br>&lt;input type="Submit" value="Submit"&gt;</center><br>&lt;/form&gt;</pre></div>
+        <div id="option-view"><form><center>Select an option: <select><option>option 1</option><option selected>option 2</option><option>option 3</option><option>option 4</option><option>option 5</option><option>option 6</option></select><br><input type="Submit" value="Submit"></center></form></div>
+
+        <div id="p1-code"><pre>This is an example displaying the use of the paragraph tag. &lt;p&gt; This will create a line break and a space between lines.</pre></div>
+        <div id="p1-view">This is an example displaying the use of the paragraph tag. <p> This will create a line break and a space between lines.</p></div>
+        
+        <div id="p2-code"><pre>&lt;p align="left"&gt;<br>This is an example&lt;br&gt;<br>displaying the use&lt;br&gt;<br>of the paragraph tag. &lt;br&gt;</pre></div>
+        <div id="p2-view"><p align="left">This is an example<br>displaying the use<br>of the paragraph tag. </p></div>
+        
+        <div id="p3-code"><pre>&lt;p align="right"&gt;<br>This is an example&lt;br&gt;<br>displaying the use&lt;br&gt;<br>of the paragraph tag. &lt;br&gt;</pre></div>
+        <div id="p3-view"><p align="right">This is an example<br>displaying the use<br>of the paragraph tag. </p></div>
+        
+        <div id="p4-code"><pre>&lt;p align="center"&gt;<br>This is an example&lt;br&gt;<br>displaying the use&lt;br&gt;<br>of the paragraph tag.</pre></div>
+        <div id="p4-view"><p align="center">This is an example<br>displaying the use<br>of the paragraph tag.</p></div>
+
+        <div id="small-code"><pre>&lt;small&gt;Example&lt;/small&gt;</pre></div>
+        <div id="small-view"><small>Example</small> (Tip)</div>
+
+        <div id="strike-code"><pre>&lt;strike&gt;Example&lt;/strike&gt;</pre></div>
+        <div id="strike-view"><strike>Example</strike></div>
+
+        <div id="strong-code"><pre>&lt;strong&gt;Example&lt;/strong&gt;</pre></div>
+        <div id="strong-view"><strong>Example</strong></div>
+
+        <div id="table1-code"><pre>&lt;table border="4" cellpadding="2" cellspacing="2" width="100%"&gt;<br>&lt;tr&gt;<br>&lt;td&gt;Column 1&lt;/td&gt;<br>&lt;td&gt;Column 2&lt;/td&gt;<br>&lt;/tr&gt;<br>&lt;/table&gt;</pre></div>
+        <div id="table1-view"><table border="4" cellpadding="2" cellspacing="2" width="100%"><tr><td>Column 1</td><td>Column 2</td></tr></table></div>
+
+        <div id="table2-code"><pre>&lt;table border="2" bordercolor="#336699" cellpadding="2" cellspacing="2" width="100%"&gt;<br>&lt;tr&gt;<br>&lt;td&gt;Column 1&lt;/td&gt;<br>&lt;td&gt;Column 2&lt;/td&gt;<br>&lt;/tr&gt;<br>&lt;/table&gt;</pre></div>
+        <div id="table2-view"><table border="2" bordercolor="#336699" cellpadding="2" cellspacing="2" width="100%"><tr><td>Column 1</td><td>Column 2</td></tr></table></div>
+
+        <div id="table3-code"><pre>&lt;table cellpadding="2" cellspacing="2" width="100%"&gt;<br>&lt;tr&gt;<br>&lt;td bgcolor="#cccccc"&gt;Column 1&lt;/td&gt;<br>&lt;td bgcolor="#cccccc"&gt;Column 2&lt;/td&gt;<br>&lt;/tr&gt;<br>&lt;tr&gt;<br>&lt;td&gt;Row 2&lt;/td&gt;<br>&lt;td&gt;Row 2&lt;/td&gt;<br>&lt;/tr&gt;<br>&lt;/table&gt;</pre></div>
+        <div id="table3-view"><table cellpadding="2" cellspacing="2" width="100%"><tr><td bgcolor="#cccccc">Column 1</td><td bgcolor="#cccccc">Column 2</td></tr><tr><td>Row 2</td><td>Row 2</td></tr></table></div>
+
+        <div id="td-code"><pre>&lt;table border="2" cellpadding="2" cellspacing="2" width="100%"&gt;<br>&lt;tr&gt;<br>&lt;td&gt;Column 1&lt;/td&gt;<br>&lt;td&gt;Column 2&lt;/td&gt;<br>&lt;/tr&gt;<br>&lt;/table&gt;</pre></div>
+        <div id="td-view"><table border="2" cellpadding="2" cellspacing="2" width="100%"><tr><td>Column 1</td><td>Column 2</td></tr></table></div>
+
+        <div id="th-code"><pre>&lt;div align="center"&gt;<br>&lt;table&gt;<br>&lt;tr&gt;<br>&lt;th&gt;Column 1&lt;/th&gt;<br>&lt;th&gt;Column 2&lt;/th&gt;<br>&lt;th&gt;Column 3&lt;/th&gt;<br>&lt;/tr&gt;<br>&lt;tr&gt;<br>&lt;td&gt;Row 2&lt;/td&gt;<br>&lt;td&gt;Row 2&lt;/td&gt;<br>&lt;td&gt;Row 2&lt;/td&gt;<br>&lt;/tr&gt;<br>&lt;tr&gt;<br>&lt;td&gt;Row 3&lt;/td&gt;<br>&lt;td&gt;Row 3&lt;/td&gt;<br>&lt;td&gt;Row 3&lt;/td&gt;<br>&lt;/tr&gt;<br>&lt;tr&gt;<br>&lt;td&gt;Row 4&lt;/td&gt;<br>&lt;td&gt;Row 4&lt;/td&gt;<br>&lt;td&gt;Row 4&lt;/td&gt;<br>&lt;/tr&gt;<br>&lt;/table&gt;<br>&lt;/div&gt;</pre></div>
+        <div id="th-view"><div align="center"><table><tr><th>Column 1</th><th>Column 2</th><th>Column 3</th></tr><tr><td>Row 2</td><td>Row 2</td><td>Row 2</td></tr><tr><td>Row 3</td><td>Row 3</td><td>Row 3</td></tr><tr><td>Row 4</td><td>Row 4</td><td>Row 4</td></tr></table></div></div>
+
+        <div id="title-code"><pre>&lt;title&gt;Title of your HTML page&lt;/title&gt;</pre></div>
+        <div id="title-view">Title of your web page will be viewable in the title bar. (Tip)</div>
+
+        <div id="tr-code"><pre>&lt;table border="2" cellpadding="2" cellspacing="2" width="100%"&gt;<br>&lt;tr&gt;<br>&lt;td&gt;Column 1&lt;/td&gt;<br>&lt;td&gt;Column 2&lt;/td&gt;<br>&lt;/tr&gt;<br>&lt;/table&gt;</pre></div>
+        <div id="tr-view"><table border="2" cellpadding="2" cellspacing="2" width="100%"><tr><td>Column 1</td><td>Column 2</td></tr></table></div>
+
+        <div id="tt-code"><pre>&lt;tt&gt;Example&lt;/tt&gt;</pre></div>
+        <div id="tt-view"><tt>Example</tt></div>
+
+        <div id="u-code"><pre>&lt;u&gt;Example&lt;/u&gt;</pre></div>
+        <div id="u-view"><u>Example</u></div>
+
+        <div id="ul1-code"><pre>Example 1:&lt;br&gt;<br>&lt;br&gt;<br>&lt;ul&gt;<br>&lt;li&gt;List item 1&lt;/li&gt;<br>&lt;li&gt;List item 2&lt;/li&gt;<br>&lt;/ul&gt;</pre></div>
+        <div id="ul1-view">Example 1:<br><ul><li>List item 1</li><li>List item 2</li></ul></div>
+
+        <div id="ul2-code"><pre>Example 2: &lt;br&gt;<br>&lt;ul type="disc"&gt;<br>&lt;li&gt;List item 1&lt;/li&gt;<br>&lt;li&gt;List item 2&lt;/li&gt;<br>&lt;ul type="circle"&gt;<br>&lt;li&gt;List item 3&lt;/li&gt;<br>&lt;li&gt;List item 4&lt;/li&gt;<br>&lt;/ul&gt;<br>&lt;/ul&gt;</pre></div>
+        <div id="ul2-view">Example 2: <br><ul type="disc"><li>List item 1</li><li>List item 2</li><ul type="circle"><li>List item 3</li><li>List item 4</li></ul></ul></div>
+    </div>
+
+    <script>
+        let selectedRow = null;
+
+        function showExample(tagId, rowElement) {
+            // Remove highlight from previous row
+            if (selectedRow) {
+                selectedRow.classList.remove('selected-row');
+            }
+
+            // Add highlight to the current row
+            rowElement.classList.add('selected-row');
+            selectedRow = rowElement;
+            
+            const codeContent = document.getElementById(tagId + '-code').innerHTML;
+            const viewContent = document.getElementById(tagId + '-view').innerHTML;
+
+            const browserIframe = document.getElementById('browser-view');
+            const codeIframe = document.getElementById('code-view');
+
+            const style = `
+                body {
+                    font-size: 18px;
+                }
+                pre {
+                    white-space: pre-wrap;
+                    word-wrap: break-word;
+                }
+            `;
+            
+            const browserHtml = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>${style}</style>
+                </head>
+                <body>
+                    ${viewContent}
+                </body>
+                </html>
+            `;
+            
+            const codeHtml = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <style>${style} code { white-space: pre-wrap; word-wrap: break-word; font-size: 18px; display: block; }</style>
+                </head>
+                <body>
+                    <code>${codeContent}</code>
+                </body>
+                </html>
+            `;
+
+            browserIframe.contentWindow.document.open();
+            browserIframe.contentWindow.document.write(browserHtml);
+            browserIframe.contentWindow.document.close();
+
+            codeIframe.contentWindow.document.open();
+            codeIframe.contentWindow.document.write(codeHtml);
+            codeIframe.contentWindow.document.close();
+        }
+    </script>
+
+</body>
+</html>
